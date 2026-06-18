@@ -1,0 +1,15 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Temp files
+*.tmp
+temp_*
+
+# OS
+Thumbs.db
+.DS_Store
+
+# AI workspace artifacts
+.codex/
