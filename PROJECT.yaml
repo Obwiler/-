@@ -1,0 +1,73 @@
+﻿# ============================================
+# 奥贝维勒 — 项目元数据
+# 适配 fullstack-workflow 工程管理规范
+# ============================================
+project:
+  name: "奥贝维勒"
+  name_en: "Edgewalker"
+  type: novel
+  platform: 番茄小说
+  genre: 赛博朋克 / 异能 / 反乌托邦
+  description: >
+    混血种（边缘行者）在全球等级体制下挣扎求生的故事。
+    第一卷「边缘之间」——从个体猎杀工具到全球政治风暴中心。
+
+version_management:
+  scheme: "MAJOR.MINOR.PATCH"
+  branches:
+    main: "稳定版本（已完成的卷/弧段）"
+    dev: "当前正在开发的弧段"
+    feature: "feature/chXXX — 单章开发"
+    hotfix: "hotfix/fix-desc — 急修"
+  tags:
+    format: "v{MAJOR}.{MINOR}.{PATCH}"
+    examples:
+      outline-v1.0.0: "第一卷大纲定稿"
+      arc1-v1.0.0: "弧段一大纲定稿"
+      vol1-v1.0.0: "第一卷正文完成"
+  commit_convention:
+    type_feat: "新增/修改内容"
+    type_fix: "修复逻辑问题"
+    type_docs: "文档更新"
+    type_chore: "工程维护"
+
+quality_gates:
+  pre_commit:
+    - check: "不是句式检查"
+      script: "脚本/审核检查/_audit_not.py"
+      rule: "禁止否定-纠正结构"
+    - check: "角色声音检查"
+      script: "脚本/审核检查/（待创建）"
+      rule: "7个核心角色对白长度/风格匹配"
+    - check: "逻辑硬伤检查"
+      script: "脚本/审核检查/_audit_threads.py"
+      rule: "因果链完整/动机链完整"
+  pre_release:
+    - check: "全量审计"
+      script: "脚本/审核检查/（全量脚本）"
+    - check: "伏笔追踪核验"
+      ref: "设定/03_伏笔追踪.docx"
+
+current_status:
+  phase: "大纲定稿阶段"
+  volume: "第一卷"
+  chapters: 52
+  arcs: 5
+  completed_gates:
+    - "不是句式清零（64处全部清除）"
+    - "角色线程植入（15角色全部激活）"
+    - "架构整改（根目录46→3文件）"
+    - "Git 初始化（98文件/6252行）"
+  pending:
+    - "角色声音自查脚本"
+    - "全量审计脚本整合"
+    - "番茄正文写作"
+
+key_files:
+  outline: "设定/02_大纲章纲.docx"
+  characters: "设定/01_人物档案.docx"
+  world: "设定/04_世界观与势力.docx"
+  plot_tracking: "设定/03_伏笔追踪.docx"
+  rules: "AI注意事项及规则/"
+  reports: "报告/"
+  scripts: "脚本/"
