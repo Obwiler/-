@@ -1,0 +1,103 @@
+﻿# ============================================
+# 人工检查 — 子项目元数据
+# 可视化核查工具集（第一卷）
+# 严格对齐 E:\ZhuoMian\奥贝维勒\设定\ 内容
+# ============================================
+project:
+  name: "人工检查"
+  parent: "奥贝维勒"
+  type: visualization
+  purpose: "第一卷大纲与设定的可视化核查工具集"
+  description: >
+    基于 设定/ 6 份规范 docx 文档生成的 8 个交互式 HTML 视图，
+    用于检查弧段结构、角色关系、时间线、伏笔追踪、技术溯源、势力分布、
+    世界地图和主线剧情的逻辑一致性与视觉完整性。
+    所有源数据严格对齐设定内容。
+
+source_data:
+  format: "Markdown + Mermaid（由 align_canonical.py 自动生成）"
+  path: "源数据/"
+  files:
+    - 01_弧段结构图.md
+    - 02_角色关系图.md
+    - 03_时间线视图.md
+    - 04_伏笔追踪图.md
+    - 05_技术溯源图.md
+    - 06_势力分布图.md
+    - 08_主线剧情图.md
+
+canonical_data:
+  description: "设定目录中的规范 docx 文档是源数据的唯一权威来源"
+  path: "../设定/"
+  files:
+    - 00_设定总纲.docx
+    - 01_人物档案.docx
+    - 02_大纲章纲.docx
+    - 03_伏笔追踪.docx
+    - 04_世界观与势力.docx
+    - 第1卷_时间线.docx
+
+artifacts:
+  format: "HTML + JavaScript"
+  path: "视图/"
+  templates: "../脚本/工具/gen_html_tmpl/"
+  generator: "../脚本/工具/gen_html.py"
+  pipeline: "../脚本/工具/align_canonical.py"
+
+views:
+  - id: "01"
+    label: "弧段结构"
+    type: "mermaid_gantt"
+    desc: "5个弧段的时间跨度与高潮分布"
+    canon: "02_大纲章纲.docx"
+  - id: "02"
+    label: "角色关系"
+    type: "cytoscape"
+    desc: "38个角色的阵营归属与联系"
+    canon: "01_人物档案.docx + 04_世界观与势力.docx"
+  - id: "03"
+    label: "时间线"
+    type: "echarts"
+    desc: "5条并行的主线时间轴 + 时序表"
+    canon: "第1卷_时间线.docx"
+  - id: "04"
+    label: "伏笔追踪"
+    type: "cytoscape"
+    desc: "11条伏笔的埋设到回收路径 + F系列跨卷伏笔"
+    canon: "03_伏笔追踪.docx"
+  - id: "05"
+    label: "技术溯源"
+    type: "cytoscape"
+    desc: "压制器技术的4个源头与交叉验证"
+    canon: "04_世界观与势力.docx"
+  - id: "06"
+    label: "势力分布"
+    type: "cytoscape"
+    desc: "6大阵营与武装冲突关系"
+    canon: "04_世界观与势力.docx + 01_人物档案.docx"
+  - id: "07"
+    label: "世界地图"
+    type: "svg_special"
+    desc: "世界观地理与势力范围（手工绘制 SVG）"
+    canon: "04_世界观与势力.docx"
+  - id: "08"
+    label: "主线剧情"
+    type: "cytoscape"
+    desc: "52章叙事推进与因果链"
+    canon: "02_大纲章纲.docx + 第1卷_时间线.docx"
+
+generation:
+  commands:
+    align: "set CHECK_DIR=E:/ZhuoMian/奥贝维勒/人工检查 && python ../脚本/工具/align_canonical.py"
+    rebuild: "set CHECK_DIR=E:/ZhuoMian/奥贝维勒/人工检查 && python ../脚本/工具/gen_html.py"
+  workflow: >
+    1. 设定/ 的 docx 文件变更后 →
+    2. 运行 align_canonical.py（提取规范数据 + 生成源数据 + 生成 HTML） →
+    3. 打开 index.html 查看更新后的所有视图
+
+quality:
+  - "P0: 所有视图在浏览器中可正常渲染"
+  - "P0: 源数据需通过 align_canonical.py 自动生成，不可手工编辑"
+  - "P0: index.html + 各视图间 nav 链接跳转正确"
+  - "P1: ECharts/cytoscape/mermaid 三方 CDN 可用"
+  - "P1: 生成器路径从父目录的 ../脚本/工具/ 引用"

@@ -1,0 +1,127 @@
+﻿# ============================================
+# FULLSTACK_PROJECT.yaml — 奥贝维勒 工程元数据
+# 适配 fullstack-workflow v3.1 标准化流程
+# 初始生成: 2026-06-19 | 本次审计: 2026-06-20
+# ============================================
+
+project:
+  name: "奥贝维勒-人工检查"
+  description: >
+    第一卷「边缘之间」的大纲与设定可视化核查工具集。
+    从 设定/*.docx 抽取规范数据，自动生成 8 个交互式 HTML 视图。
+    覆盖弧段结构、角色关系、时间线、伏笔追踪、技术溯源、
+    势力分布、世界地图和主线剧情。所有视图严格对齐设定内容。
+  type: visualization
+  repo: ""  # TODO: GitHub repo not yet created
+
+tech_stack:
+  frontend:
+    framework: "pure HTML/CSS/JS（静态页面）"
+    libraries:
+      - "Cytoscape.js 3.x（CDN）— 图可视化"
+      - "Cytoscape-svg（CDN）— SVG 导出"
+      - "Mermaid 11.x（CDN）— 甘特图渲染"
+      - "ECharts 5.x（CDN）— 时间线渲染"
+    rendering: "深色主题，固定侧边栏导航，内联 SVG"
+  backend:
+    framework: "none（纯静态 HTML，无服务端运行时）"
+    generator:
+      lang: "Python 3.11+"
+      deps: "python-docx（解析 docx 设定文件）"
+      scripts:
+        - "../脚本/工具/align_canonical.py — 设定→源数据 对齐管道"
+        - "../脚本/工具/gen_html.py — 源数据→HTML 生成器"
+        - "../脚本/工具/gen_map_func.py — 世界地图 SVG 生成器"
+      assets:
+        - "mapdata/world_paths.json — Natural Earth 110m 地理路径数据"
+  ai: null  # 本项目不含 AI 层
+  ci_cd: null  # 静态页面项目，无需 CI/CD
+
+modules:
+  source_data:
+    format: "Markdown（01-06,08: Mermaid 图结构；07: 结构化表格）"
+    path: "源数据/"
+    files: 8
+    generator: "../脚本/工具/align_canonical.py"
+    note: "07_世界地图.md 是唯一例外——源数据为描述性表格而非 Mermaid，HTML 使用独立 SVG 生成器"
+  artifacts:
+    format: "HTML + JavaScript（嵌入式）"
+    path: "视图/"
+    files: 8
+    generator: "../脚本/工具/gen_html.py"
+    templates: "../脚本/工具/gen_html_tmpl/"
+    template_files:
+      - "cytoscape.html — 关系图/技术溯源/势力分布/主线剧情"
+      - "mermaid_gantt.html — 弧段结构甘特图"
+      - "echarts.html — 时间线视图"
+      - "map.html — 世界地图"
+      - "index.html — 导航首页"
+  canonical:
+    format: "DOCX（python-docx 解析）"
+    path: "../设定/"
+    files: 6
+    description: "所有视图的规范数据来源。修改设定 → 运行 align_canonical.py → 自动再生所有源数据和 HTML"
+    file_list:
+      - "00_设定总纲.docx"
+      - "01_人物档案.docx"
+      - "02_大纲章纲.docx"
+      - "03_伏笔追踪.docx"
+      - "04_世界观与势力.docx"
+      - "第1卷_时间线.docx"
+
+communication:
+  protocol: "无网络通信（纯静态文件）"
+  message_format: null
+
+versioning:
+  scheme: "MAJOR.MINOR.PATCH"
+  current_version: "0.1.0"
+  branches:
+    main: "稳定版本"
+    develop: "开发中版本"
+    feature: "feature/chXXX-{desc}"
+    hotfix: "hotfix/{fix-desc}"
+  tags: "v{MAJOR}.{MINOR}.{PATCH}"
+  commit_convention:
+    type_feat: "新增/修改视图内容或生成逻辑"
+    type_fix: "修复数据不一致、生成错误、渲染问题"
+    type_docs: "更新文档或元数据（README, YAML, 设定说明）"
+    type_chore: "项目基础设施变更（.gitignore, 脚本整理）"
+
+environments:
+  dev:
+    description: "本地开发环境"
+    type: "local"
+    url: "file:///E:/ZhuoMian/奥贝维勒/人工检查/index.html"
+    scripts:
+      regenerate: "set CHECK_DIR=E:/ZhuoMian/奥贝维勒/人工检查 && python ../脚本/工具/gen_html.py"
+      full_pipeline: "set CHECK_DIR=E:/ZhuoMian/奥贝维勒/人工检查 && python ../脚本/工具/align_canonical.py"
+
+quality_gates:
+  - id: "QG-01"
+    description: "所有源数据严格对齐 ../设定/ 中的规范 docx"
+    check: "运行 align_canonical.py 后检查 canonical_data.json 是否生成了正确的章节数/角色数/伏笔数"
+  - id: "QG-02"
+    description: "源数据 .md 文件不可直接编辑（07 除外）"
+    check: "git diff 检查是否有源数据文件的手工修改"
+  - id: "QG-03"
+    description: "8 个视图全部生成成功"
+    check: "gen_html.py 输出无 skip/warning/error"
+  - id: "QG-04"
+    description: "index.html + 各视图间 nav 链接跳转正确"
+    check: "手工检查侧边栏导航的所有链接"
+  - id: "QG-05"
+    description: "ECharts/Cytoscape/Mermaid 三方 CDN 可用"
+    check: "打开页面后确认图表渲染无白屏"
+  - id: "QG-06"
+    description: "02_角色关系图 增强功能可用"
+    check: "验证搜索过滤、邻域模式、SVG 导出按钮是否存在"
+  - id: "QG-07"
+    description: "07_世界地图 使用真实地理数据"
+    check: "验证大陆轮廓是否可识别、17个地点是否全部显示、tooltip 是否触发"
+
+# 以下字段在本项目中不适用，保留为 null 以明确标注
+deployment: null
+api_docs: null
+defense: null
+image_recognition: null

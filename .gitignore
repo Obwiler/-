@@ -1,15 +1,31 @@
-﻿# Python
+# Python build artifacts
 __pycache__/
 *.pyc
 *.pyo
 
-# Temp files
-*.tmp
-temp_*
+# Node (npm install artifacts)
+node_modules/
+package-lock.json
+package.json
 
-# OS
+# Temp generation artifacts (root level only)
+_test_*.html
+_extracted_*.txt
+_extracted_*.js
+_debug.txt
+test_out.txt
+test_write.py
+
+# Generated map data (regenerable via npm run)
+脚本/工具/mapdata/world_paths.json
+
+# Temp fix scripts (from audit sessions)
+fix*.py
+tmp*.py
+verify.py
+*.bak
+*.tmp
+
+# OS files
 Thumbs.db
 .DS_Store
-
-# AI workspace artifacts
-.codex/
