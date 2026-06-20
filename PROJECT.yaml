@@ -34,17 +34,17 @@ version_management:
 quality_gates:
   pre_commit:
     - check: "不是句式检查"
-      script: "脚本/审核检查/_audit_not.py"
+      script: "../EXE/Codex/.codex/skills/webnovel-studio/scripts/audit/_audit_not.py"
       rule: "禁止否定-纠正结构"
     - check: "角色声音检查"
-      script: "脚本/审核检查/_audit_voice.py"
+      script: "../EXE/Codex/.codex/skills/webnovel-studio/scripts/audit/_audit_voice.py"
       rule: "7个核心角色对白长度/风格匹配"
     - check: "逻辑硬伤检查"
-      script: "脚本/审核检查/audit_logic_chains.py"
+      script: "../EXE/Codex/.codex/skills/webnovel-studio/scripts/audit/audit_logic_chains.py"
       rule: "因果链完整/动机链完整"
   pre_release:
     - check: "全量审计"
-      script: "脚本/审核检查/_audit_full.py"
+      script: "../EXE/Codex/.codex/skills/webnovel-studio/scripts/audit/_audit_full.py"
     - check: "伏笔追踪核验"
       ref: "设定/03_伏笔追踪.docx"
 
@@ -94,3 +94,4 @@ subprojects:
     purpose: 全量角色档案按势力分类存储
     entries: 49
     note: "21个势力文件夹，每个角色独立docx，总册为00_人物档案总册.docx"
+
