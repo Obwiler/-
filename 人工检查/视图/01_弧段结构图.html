@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>弧段结构 - 奥贝维勒 检查</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#1c2333;--bd:#30363d;--tx:#e6edf3;--tx2:#8b949e;--ac:#58a6ff;--nw:130px;--hh:50px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx)}
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 16px;z-index:100;gap:10px}
+.hdr h1{font-size:14px;font-weight:600;white-space:nowrap}
+.hdr .s{font-size:11px;color:var(--tx2)}
+.sd{position:fixed;top:var(--hh);left:0;width:var(--nw);height:calc(100vh - var(--hh));background:var(--bg2);border-right:1px solid var(--bd);padding:6px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.ni{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:5px;color:var(--tx2);text-decoration:none;font-size:12px;transition:.1s}
+.ni:hover{background:var(--bg3);color:var(--tx)}
+.ni.a{background:var(--bg3);color:var(--ac);border-left:2px solid var(--ac)}
+.nii{font-size:14px}
+.mn{margin-left:var(--nw);margin-top:var(--hh);padding:18px;max-width:1200px}
+.ph{margin-bottom:14px}
+.ph h2{font-size:18px;font-weight:600;margin-bottom:3px}
+.ph p{font-size:12px;color:var(--tx2)}
+.dc{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:24px;overflow:auto;margin-bottom:14px;min-height:500px}
+.dc svg{max-width:100%;height:auto!important;min-width:800px}
+.ex table{width:100%;border-collapse:collapse;font-size:12px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.ex th{background:var(--bg3);color:var(--tx);padding:8px 10px;text-align:left;font-weight:600;border-bottom:2px solid var(--bd)}
+.ex td{padding:6px 10px;border-bottom:1px solid var(--bd);color:var(--tx2)}
+.ex tr:last-child td{border-bottom:none}
+.ex p{font-size:12px;color:var(--tx2);margin:8px 0;line-height:1.5}
+</style></head>
+<body>
+<div class="hdr"><h1>检查视图</h1><span class="s">第一卷 边缘之间</span></div>
+<div class="sd"><a href="01_弧段结构图.html" class="ni a" title="5个弧段的时间跨度与高潮分布"><span class="nii">📊</span>弧段结构</a>
+<a href="02_角色关系图.html" class="ni " title="33个角色的阵营归属与联系"><span class="nii">🔗</span>角色关系</a>
+<a href="03_时间线视图.html" class="ni " title="5条并行的主线时间轴"><span class="nii">⏳</span>时间线</a>
+<a href="04_伏笔追踪图.html" class="ni " title="9条伏笔的埋设到回收路径"><span class="nii">🔍</span>伏笔追踪</a>
+<a href="05_技术溯源图.html" class="ni " title="压制器技术的4个源头与交叉验证"><span class="nii">🔬</span>技术溯源</a>
+<a href="06_势力分布图.html" class="ni " title="4+阵营与武装冲突关系"><span class="nii">⚔</span>势力分布</a>
+<a href="07_世界地图.html" class="ni " title="世界观地理与势力范围"><span class="nii">🌎</span>世界地图</a>
+<a href="08_主线剧情图.html" class="ni " title="52章叙事推进与因果链"><span class="nii">📖</span>主线剧情</a></div>
+<div class="mn">
+<div class="ph"><h2>📊 弧段结构</h2><p>5个弧段的时间跨度与高潮分布</p></div>
+<div class="dc"><div class="mermaid">gantt
+    title 第一卷「边缘之间」弧段结构与高潮分布
+    dateFormat  YYYY-MM
+    axisFormat  %Y-%m
+
+    section 弧段一 猎杀工具
+    基石暴露 :a1_001, 2025-04, 3w
+    名单追查 :a1_002, after a1_001, 2w
+    双线潜伏 :a1_003, after a1_002, 3w
+    货运站围困 :crit, a1_004, after a1_003, 2w
+    沙勒姆决议 :a1_005_007, after a1_004, 4w
+
+    section 弧段二 裂痕
+    基石全解密 :a2_008, 2025-06, 4w
+    国际博弈 :a2_009_012, after a2_008, 6w
+    ★法尔肯首次对抗 :milestone, 2025-07, 0d
+    峰会筹备 :a2_013_016, after a2_009_012, 4w
+    赵永祥出逃 :crit, a2_017_019, after a2_013_016, 3w
+
+    section 弧段三 风暴
+    峰会开幕 :a3_020_021, 2025-09, 2d
+    湮灭脉冲 :crit, a3_022, after a3_020_021, 1d
+    ★加洛林武装接触 :milestone, 2025-09, 0d
+    建国宣言 :a3_023_025, after a3_022, 4w
+    国际反应 :a3_026_028, after a3_023_025, 6w
+    ★塞西尔特勤战斗 :milestone, 2025-10, 0d
+
+    section 弧段四 余烬
+    王秋训练跨四季 :a4_029_032, 2025-10, 36w
+    压制器部署 :crit, a4_033_036, after a4_029_032, 8w
+    ★中枢教会战斗 :milestone, 2026-04, 0d
+    芯片死亡事件 :a4_037_040, after a4_033_036, 6w
+    ★法尔肯通信对抗 :milestone, 2026-06, 0d
+    国际格局裂变 :a4_041_043, after a4_037_040, 8w
+
+    section 弧段五 终局
+    ★法尔肯决战 :crit, a5_044, 2026-09, 1d
+    奥贝维勒代打 :a5_045, after a5_044, 2d
+    回国报告 :a5_046_048, after a5_045, 3w
+    王秋入学 :a5_049_051, after a5_046_048, 6w
+    防波堤终局 :a5_052, 2026-12, 1d</div></div>
+<div class="ex">
+<p>## 对应设定章节</p>
+<p>- Ch001 风卷残云 — 弧段一：猎杀工具</p>
+<p>- Ch002 回收与档案袋 — 弧段一：猎杀工具</p>
+<p>- Ch003 国际线启动 — 弧段一：猎杀工具</p>
+<p>- Ch004 周维安困境 — 弧段一：猎杀工具</p>
+<p>- Ch005 聚居区苏醒 — 弧段一：猎杀工具</p>
+<p>- Ch006 安德烈的线 — 弧段一：猎杀工具</p>
+<p>- Ch007 王秋 — 弧段一：猎杀工具</p>
+<p>- Ch008 裂隙扩大 — 弧段一：猎杀工具</p>
+<p>- Ch009 正面冲突 — 弧段一：猎杀工具</p>
+<p>- Ch010 赫曼 — 弧段二：裂痕</p>
+<p>- Ch011 坎诺特 — 弧段二：裂痕</p>
+<p>- Ch012 赫曼棋局 — 弧段二：裂痕</p>
+<p>- Ch013 纽萨顿 — 弧段二：裂痕</p>
+<p>- Ch014 顾铭远 — 弧段二：裂痕</p>
+<p>- Ch015 边缘化 — 弧段二：裂痕</p>
+<p>- Ch016 基石全解密 — 弧段二：裂痕</p>
+<p>- Ch017 王志强 — 弧段二：裂痕</p>
+<p>- Ch018 王秋回应 — 弧段二：裂痕</p>
+<p>- Ch019 沙勒姆暗流 — 弧段二：裂痕</p>
+<p>- Ch020 聚居区沸腾 — 弧段二：裂痕</p>
+<p>- Ch021 棋局 — 弧段二：裂痕</p>
+<p>- Ch022 白崖沟 — 弧段三：风暴</p>
+<p>- Ch023 采石场 — 弧段三：风暴</p>
+<p>- Ch024 赴沙勒姆 — 弧段三：风暴</p>
+<p>- Ch025 前夕 — 弧段三：风暴</p>
+<p>- Ch026 峰会第一天 — 弧段三：风暴</p>
+<p>- Ch027 峰会第二天 — 弧段三：风暴</p>
+<p>- Ch028 峰会第三天 — 弧段三：风暴</p>
+<p>- Ch029 余波 — 弧段三：风暴</p>
+<p>- Ch030 余烬 — 弧段三：风暴</p>
+<p>- Ch031 基因回应 — 弧段三：风暴</p>
+<p>- Ch032 清算 — 弧段三：风暴</p>
+<p>- Ch033 替代方案 — 弧段三：风暴</p>
+<p>- Ch034 归零之后 — 弧段四：余烬</p>
+<p>- Ch035 国际震荡 — 弧段四：余烬</p>
+<p>- Ch036 内部收束 — 弧段四：余烬</p>
+<p>- Ch037 训练场 — 弧段四：余烬</p>
+<p>- Ch038 异动 — 弧段四：余烬</p>
+<p>- Ch039 王秋成长 — 弧段四：余烬</p>
+<p>- Ch040 国际战线 — 弧段四：余烬</p>
+<p>- Ch041 压制者量产 — 弧段四：余烬</p>
+<p>- Ch042 李景宜的第四次 — 弧段四：余烬</p>
+<p>- Ch043 边缘行者之夏 — 弧段四：余烬</p>
+<p>- Ch044 压制者部署 — 弧段五：终局</p>
+<p>- Ch045 对抗 — 弧段五：终局</p>
+<p>- Ch046 赫曼恶化 — 弧段五：终局</p>
+<p>- Ch047 观测记录 — 弧段五：终局</p>
+<p>- Ch048 南砂变局 — 弧段五：终局</p>
+<p>- Ch049 王秋考核 — 弧段五：终局</p>
+<p>- Ch050 奥贝维勒 — 弧段五：终局</p>
+<p>- Ch051 边缘之间 — 弧段五：终局</p>
+<p>- Ch052 第一卷终 — 弧段五：终局</p>
+<p>## 权重分布</p>
+<table><thead><tr><th>权重</th><th>章节</th><th>数量</th></tr></thead><tbody>
+<tr><td>⭐ ⭐ ⭐  高潮</td><td>Ch004 货运站 · Ch022 湮灭 · Ch033 压制器 · Ch044 法尔肯战</td><td>4章</td></tr>
+<tr><td>⭐ ⭐  推进</td><td>Ch001-003 · Ch005-012 · Ch014-021 · Ch023-032 · Ch034-043 · Ch045-051</td><td>42章</td></tr>
+<tr><td>⭐  呼吸</td><td>Ch013(明镜) · Ch029(等待) · Ch052(防波堤)</td><td>3章 + 5章过渡</td></tr>
+</tbody></table>
+<p>数据源：02_大纲章纲.docx（52章完整大纲）</p>
+</div>
+</div>
+<script>mermaid.initialize({startOnLoad:true,theme:"base",themeVariables:{background:"#161b22",primaryColor:"#1c2333",primaryTextColor:"#e6edf3",primaryBorderColor:"#30363d",lineColor:"#8b949e",secondaryColor:"#0d1117",tertiaryColor:"#1c2333",fontSize:"14px",fontFamily:"-apple-system, BlinkMacSystemFont, \'Segoe UI\', \'Microsoft YaHei\', sans-serif",titleColor:"#e6edf3",altBackground:"#0d1117",edgeLabelBackground:"#161b22",nodeBorder:"#30363d",clusterBkg:"#1c2333",clusterBorder:"#30363d",critBkg:"#3a1f1f",critBorder:"#f85149",todayLineColor:"#f85149",taskTextColor:"#e6edf3",taskTextOutsideColor:"#8b949e",sectionBkgColor:"#1c2333",sectionBkgColor1:"#15202b",sectionBkgColor2:"#1a2332",gridColor:"#30363d"}});</script>
+</body></html>

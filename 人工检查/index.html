@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>奥贝维勒 检查</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--bg2:#161b22;--bd:#30363d;--tx:#e6edf3;--tx2:#8b949e;--ac:#58a6ff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.hdr{background:var(--bg2);border-bottom:1px solid var(--bd);padding:24px 20px;text-align:center}
+.hdr h1{font-size:22px;font-weight:700;margin-bottom:4px}
+.hdr p{font-size:12px;color:var(--tx2);max-width:450px;margin:0 auto;line-height:1.4}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:18px 20px;max-width:800px;margin:0 auto}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:16px;display:flex;gap:12px;text-decoration:none;color:inherit;transition:.15s}
+.card:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.ci{font-size:26px;flex-shrink:0}
+.ct{font-size:14px;font-weight:600;margin-bottom:3px}
+.cd{font-size:11px;color:var(--tx2);line-height:1.3}
+.ft{text-align:center;padding:16px;font-size:11px;color:var(--tx2);border-top:1px solid var(--bd);margin-top:16px}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:3px;background:var(--bg3);color:var(--ac);border:1px solid var(--bd);margin-top:4px}
+</style></head>
+<body>
+<div class="hdr"><h1>奥贝维勒 检查</h1><p>第一卷的可视化核查工具集。点击卡片查看交互式视图。</p></div>
+<div class="gr"><a class="card" href="视图/01_弧段结构图.html"><div class="ci">📊</div><div class="cb"><div class="ct">弧段结构</div><div class="cd">5个弧段的时间跨度与高潮分布</div><span class="tag">甘特图</span></div></a>
+<a class="card" href="视图/02_角色关系图.html"><div class="ci">🔗</div><div class="cb"><div class="ct">角色关系</div><div class="cd">33个角色的阵营归属与联系</div><span class="tag">交互图</span></div></a>
+<a class="card" href="视图/03_时间线视图.html"><div class="ci">⏳</div><div class="cb"><div class="ct">时间线</div><div class="cd">5条并行的主线时间轴</div><span class="tag">甘特图</span></div></a>
+<a class="card" href="视图/04_伏笔追踪图.html"><div class="ci">🔍</div><div class="cb"><div class="ct">伏笔追踪</div><div class="cd">9条伏笔的埋设到回收路径</div><span class="tag">交互图</span></div></a>
+<a class="card" href="视图/05_技术溯源图.html"><div class="ci">🔬</div><div class="cb"><div class="ct">技术溯源</div><div class="cd">压制器技术的4个源头与交叉验证</div><span class="tag">交互图</span></div></a>
+<a class="card" href="视图/06_势力分布图.html"><div class="ci">⚔</div><div class="cb"><div class="ct">势力分布</div><div class="cd">4+阵营与武装冲突关系</div><span class="tag">交互图</span></div></a>
+<a class="card" href="视图/07_世界地图.html"><div class="ci">🌎</div><div class="cb"><div class="ct">世界地图</div><div class="cd">世界观地理与势力范围</div><span class="tag">map</span></div></a>
+<a class="card" href="视图/08_主线剧情图.html"><div class="ci">📖</div><div class="cb"><div class="ct">主线剧情</div><div class="cd">52章叙事推进与因果链</div><span class="tag">交互图</span></div></a></div>
+<div class="ft">共 8 个视图 · 支持缩放/拖拽交互</div>
+</body></html>

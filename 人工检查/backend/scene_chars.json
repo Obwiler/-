@@ -1,0 +1,142 @@
+[
+  {
+    "id": "chen_guodong",
+    "name": "陈国栋",
+    "layer": "场景层",
+    "faction": "主战派",
+    "pos": "主战派指挥官部下"
+  },
+  {
+    "id": "lin_wan",
+    "name": "林婉",
+    "layer": "场景层",
+    "faction": "主战派",
+    "pos": "沈渡的研究助手"
+  },
+  {
+    "id": "carter",
+    "name": "卡特",
+    "layer": "场景层",
+    "faction": "洛锡安",
+    "pos": "纽萨顿学院教授"
+  },
+  {
+    "id": "foster",
+    "name": "福斯特",
+    "layer": "场景层",
+    "faction": "洛锡安",
+    "pos": "洛锡安学术联系人"
+  },
+  {
+    "id": "crawford",
+    "name": "克劳福德",
+    "layer": "场景层",
+    "faction": "塞西尔",
+    "pos": "塞西尔特勤组指挥官"
+  },
+  {
+    "id": "bertrand",
+    "name": "贝特朗",
+    "layer": "场景层",
+    "faction": "洛锡安",
+    "pos": "洛锡安外交部官员"
+  },
+  {
+    "id": "wagner",
+    "name": "瓦格纳",
+    "layer": "场景层",
+    "faction": "加洛林",
+    "pos": "加洛林灰色渠道联系人"
+  },
+  {
+    "id": "red_falcon",
+    "name": "赤隼",
+    "layer": "场景层",
+    "faction": "加洛林",
+    "pos": "加洛林特遣队分析员"
+  },
+  {
+    "id": "xiao_yang",
+    "name": "肖扬",
+    "layer": "场景层",
+    "faction": "安界",
+    "pos": "安界基金会追踪人员"
+  },
+  {
+    "id": "qian_cheng",
+    "name": "钱程",
+    "layer": "场景层",
+    "faction": "安界",
+    "pos": "安界基金会追踪人员"
+  },
+  {
+    "id": "gu_feng",
+    "name": "顾峰",
+    "layer": "场景层",
+    "faction": "边缘行者",
+    "pos": "血缘社成员"
+  },
+  {
+    "id": "zhao_wenbin",
+    "name": "赵文斌",
+    "layer": "场景层",
+    "faction": "明镜",
+    "pos": "明镜媒体集团主编"
+  },
+  {
+    "id": "fang_jing",
+    "name": "方静",
+    "layer": "场景层",
+    "faction": "明镜",
+    "pos": "明镜媒体集团编辑"
+  },
+  {
+    "id": "zhou_mingyuan",
+    "name": "周明远",
+    "layer": "场景层",
+    "faction": "主战派",
+    "pos": "主战派内部路线分歧者"
+  },
+  {
+    "id": "khalid",
+    "name": "哈立德",
+    "layer": "场景层",
+    "faction": "赫尔曼",
+    "pos": "联合指挥部温和派代表"
+  },
+  {
+    "id": "marwan",
+    "name": "马尔万",
+    "layer": "场景层",
+    "faction": "赫尔曼",
+    "pos": "联合指挥部强硬派代表"
+  },
+  {
+    "id": "alicia",
+    "name": "艾莉西亚",
+    "layer": "场景层",
+    "faction": "联合体",
+    "pos": "联合指挥部调查员"
+  },
+  {
+    "id": "graston",
+    "name": "格拉斯顿",
+    "layer": "场景层",
+    "faction": "洛锡安",
+    "pos": "四百年家族档案保管者"
+  },
+  {
+    "id": "lin_zihan",
+    "name": "林子涵",
+    "layer": "场景层",
+    "faction": "纽萨顿",
+    "pos": "纽萨顿学院学生"
+  },
+  {
+    "id": "li_yongping",
+    "name": "李永平",
+    "layer": "功能层",
+    "faction": "外援部队",
+    "pos": "外援部队成员"
+  }
+]

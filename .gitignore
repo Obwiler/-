@@ -3,21 +3,21 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Node (npm install artifacts)
-node_modules/
-package-lock.json
-package.json
+# OS files
+Thumbs.db
+.DS_Store
 
-# Temp generation artifacts (root level only)
+# Temp generation artifacts
 _test_*.html
 _extracted_*.txt
 _extracted_*.js
 _debug.txt
-test_out.txt
-test_write.py
 
-# Generated map data (regenerable via npm run)
+# Generated map data (regenerable)
 脚本/工具/mapdata/world_paths.json
+
+# Archive (old versions kept for reference only)
+存档/
 
 # Temp fix scripts (from audit sessions)
 fix*.py
@@ -25,7 +25,5 @@ tmp*.py
 verify.py
 *.bak
 *.tmp
-
-# OS files
-Thumbs.db
-.DS_Store
+test_write.py
+test_out.txt

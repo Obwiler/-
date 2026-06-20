@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>主线剧情 - 奥贝维勒 检查</title>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3/dist/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape-svg/cytoscape-svg.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#1c2333;--bd:#30363d;--tx:#e6edf3;--tx2:#8b949e;--ac:#58a6ff;--ac2:#3fb950;--nw:130px;--hh:50px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx)}
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 16px;z-index:100;gap:10px}
+.hdr h1{font-size:14px;font-weight:600}
+.hdr .s{font-size:11px;color:var(--tx2)}
+.sd{position:fixed;top:var(--hh);left:0;width:var(--nw);height:calc(100vh - var(--hh));background:var(--bg2);border-right:1px solid var(--bd);padding:6px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.ni{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:5px;color:var(--tx2);text-decoration:none;font-size:12px;transition:.1s}
+.ni:hover{background:var(--bg3);color:var(--tx)}
+.ni.a{background:var(--bg3);color:var(--ac);border-left:2px solid var(--ac)}
+.nii{font-size:14px}
+.mn{margin-left:var(--nw);margin-top:var(--hh);padding:18px;max-width:1400px}
+.ph{margin-bottom:14px}
+.ph h2{font-size:18px;font-weight:600;margin-bottom:3px}
+.ph p{font-size:12px;color:var(--tx2);margin-bottom:6px}
+.ctrl{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.ctrl button{background:var(--bg3);border:1px solid var(--bd);color:var(--tx2);padding:4px 12px;border-radius:4px;cursor:pointer;font-size:12px;transition:.1s}
+.ctrl button:hover{background:var(--bd);color:var(--tx)}
+.ctrl button.active{border-color:var(--ac);color:var(--ac);background:var(--bg3)}
+.ctrl input{background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:4px 10px;border-radius:4px;font-size:12px;width:150px}
+.ctrl input:focus{border-color:var(--ac);outline:none}
+#cy{width:100%;height:calc(100vh - 160px);min-height:500px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px}
+.legend{display:flex;gap:10px;margin:8px 0;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx2)}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ex table{width:100%;border-collapse:collapse;font-size:12px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;overflow:hidden;margin-top:10px}
+.ex th{background:var(--bg3);color:var(--tx);padding:8px 10px;text-align:left;font-weight:600;border-bottom:2px solid var(--bd)}
+.ex td{padding:6px 10px;border-bottom:1px solid var(--bd);color:var(--tx2)}
+.ex tr:last-child td{border-bottom:none}
+</style></head>
+<body>
+<div class="hdr"><h1>检查视图</h1><span class="s">第一卷 边缘之间</span></div>
+<div class="sd"><a href="01_弧段结构图.html" class="ni " title="5个弧段的时间跨度与高潮分布"><span class="nii">📊</span>弧段结构</a>
+<a href="02_角色关系图.html" class="ni " title="33个角色的阵营归属与联系"><span class="nii">🔗</span>角色关系</a>
+<a href="03_时间线视图.html" class="ni " title="5条并行的主线时间轴"><span class="nii">⏳</span>时间线</a>
+<a href="04_伏笔追踪图.html" class="ni " title="9条伏笔的埋设到回收路径"><span class="nii">🔍</span>伏笔追踪</a>
+<a href="05_技术溯源图.html" class="ni " title="压制器技术的4个源头与交叉验证"><span class="nii">🔬</span>技术溯源</a>
+<a href="06_势力分布图.html" class="ni " title="4+阵营与武装冲突关系"><span class="nii">⚔</span>势力分布</a>
+<a href="07_世界地图.html" class="ni " title="世界观地理与势力范围"><span class="nii">🌎</span>世界地图</a>
+<a href="08_主线剧情图.html" class="ni a" title="52章叙事推进与因果链"><span class="nii">📖</span>主线剧情</a></div>
+<div class="mn">
+<div class="ph"><h2>📖 主线剧情</h2><p>52章叙事推进与因果链</p></div>
+<div class="ctrl">
+<button onclick="cy.fit()">重置视图</button>
+<button onclick="cy.layout({name:'cose',animate:true}).run()">重新布局</button>
+<button onclick="zoomIn()">放大</button>
+<button onclick="zoomOut()">缩小</button>
+<button id="egoBtn" onclick="toggleEgo()">邻域模式</button>
+<button onclick="exportSVG()">导出SVG</button>
+<input id="searchInput" placeholder="搜索角色名..." oninput="filterNodes(this.value)" onkeydown="if(event.key==='Enter')focusNode(this.value)">
+<span style="font-size:11px;color:var(--tx2);margin-left:8px;line-height:28px">滚轮缩放 · 拖拽平移 · 点击节点</span>
+</div>
+<div class="legend" id="legend"></div>
+<div id="nodeInfo" style="font-size:12px;color:var(--tx);margin:4px 0;padding:4px 10px;background:var(--bg3);border-radius:4px;border:1px solid var(--bd);min-height:22px"><span style="color:var(--tx2)">点击节点查看详情</span></div>
+<div id="cy"></div>
+<div class="legend"><span class="legend-item"><span class="legend-dot" style="background:#3fb950"></span>弧段一 发现基石</span><span class="legend-item"><span class="legend-dot" style="background:#bc8cff"></span>弧段三 峰会与湮灭</span><span class="legend-item"><span class="legend-dot" style="background:#58a6ff"></span>弧段二 局势扩大</span><span class="legend-item"><span class="legend-dot" style="background:#f85149"></span>弧段五 终局</span><span class="legend-item"><span class="legend-dot" style="background:#d29922"></span>弧段四 压制与并行</span></div><div class="ex">
+<p>## 章节数据来源</p>
+<p>- 02_大纲章纲.docx — 52章完整大纲</p>
+<p>- 第1卷_时间线.docx — 事件树因果链</p>
+</div>
+</div>
+<script>
+
+(function() {
+    var cy = cytoscape({
+        container: document.getElementById("cy"),
+        elements: {"nodes": [{"data": {"id": "A1", "label": "Ch001 风卷残云", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch001 风卷残云"}}, {"data": {"id": "A2", "label": "Ch002 回收与档案袋", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch002 回收与档案袋"}}, {"data": {"id": "A3", "label": "Ch003 国际线启动", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch003 国际线启动"}}, {"data": {"id": "A4", "label": "Ch004 周维安困境", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch004 周维安困境"}}, {"data": {"id": "A5", "label": "Ch005 聚居区苏醒", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch005 聚居区苏醒"}}, {"data": {"id": "A6", "label": "Ch006 安德烈的线", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch006 安德烈的线"}}, {"data": {"id": "A7", "label": "Ch007 王秋", "group": "弧段一 发现基石", "color": "#3fb950", "width": "75px", "fullLabel": "Ch007 王秋"}}, {"data": {"id": "A8", "label": "Ch008 裂隙扩大", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch008 裂隙扩大"}}, {"data": {"id": "A9", "label": "Ch009 正面冲突", "group": "弧段一 发现基石", "color": "#3fb950", "width": "55px", "fullLabel": "Ch009 正面冲突"}}, {"data": {"id": "B10", "label": "Ch010 赫曼", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch010 赫曼"}}, {"data": {"id": "B11", "label": "Ch011 坎诺特", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch011 坎诺特"}}, {"data": {"id": "B12", "label": "Ch012 赫曼棋局", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch012 赫曼棋局"}}, {"data": {"id": "B13", "label": "Ch013 纽萨顿", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch013 纽萨顿"}}, {"data": {"id": "B14", "label": "Ch014 顾铭远", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "75px", "fullLabel": "Ch014 顾铭远"}}, {"data": {"id": "B15", "label": "Ch015 边缘化", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch015 边缘化"}}, {"data": {"id": "B16", "label": "Ch016 基石全解密", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch016 基石全解密"}}, {"data": {"id": "B17", "label": "Ch017 王志强", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch017 王志强"}}, {"data": {"id": "B18", "label": "Ch018 王秋回应", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "75px", "fullLabel": "Ch018 王秋回应"}}, {"data": {"id": "B19", "label": "Ch019 沙勒姆暗流", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch019 沙勒姆暗流"}}, {"data": {"id": "B20", "label": "Ch020 聚居区沸腾", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch020 聚居区沸腾"}}, {"data": {"id": "B21", "label": "Ch021 棋局", "group": "弧段二 局势扩大", "color": "#58a6ff", "width": "55px", "fullLabel": "Ch021 棋局"}}, {"data": {"id": "C22", "label": "Ch022 白崖沟", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch022 白崖沟"}}, {"data": {"id": "C23", "label": "Ch023 采石场", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch023 采石场"}}, {"data": {"id": "C24", "label": "Ch024 赴沙勒姆", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch024 赴沙勒姆"}}, {"data": {"id": "C25", "label": "Ch025 前夕", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch025 前夕"}}, {"data": {"id": "C26", "label": "Ch026 峰会第一天", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch026 峰会第一天"}}, {"data": {"id": "C27", "label": "Ch027 峰会第二天", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch027 峰会第二天"}}, {"data": {"id": "C28", "label": "Ch028 峰会第三天", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch028 峰会第三天"}}, {"data": {"id": "C29", "label": "Ch029 余波", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch029 余波"}}, {"data": {"id": "C30", "label": "Ch030 余烬", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch030 余烬"}}, {"data": {"id": "C31", "label": "Ch031 基因回应", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch031 基因回应"}}, {"data": {"id": "C32", "label": "Ch032 清算", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch032 清算"}}, {"data": {"id": "C33", "label": "Ch033 替代方案", "group": "弧段三 峰会与湮灭", "color": "#bc8cff", "width": "55px", "fullLabel": "Ch033 替代方案"}}, {"data": {"id": "D34", "label": "Ch034 归零之后", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch034 归零之后"}}, {"data": {"id": "D35", "label": "Ch035 国际震荡", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch035 国际震荡"}}, {"data": {"id": "D36", "label": "Ch036 内部收束", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch036 内部收束"}}, {"data": {"id": "D37", "label": "Ch037 训练场", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch037 训练场"}}, {"data": {"id": "D38", "label": "Ch038 异动", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch038 异动"}}, {"data": {"id": "D39", "label": "Ch039 王秋成长", "group": "弧段四 压制与并行", "color": "#d29922", "width": "75px", "fullLabel": "Ch039 王秋成长"}}, {"data": {"id": "D40", "label": "Ch040 国际战线", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch040 国际战线"}}, {"data": {"id": "D41", "label": "Ch041 压制者量产", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch041 压制者量产"}}, {"data": {"id": "D42", "label": "Ch042 李景宜的第四次", "group": "弧段四 压制与并行", "color": "#d29922", "width": "75px", "fullLabel": "Ch042 李景宜的第四次"}}, {"data": {"id": "D43", "label": "Ch043 边缘行者之夏", "group": "弧段四 压制与并行", "color": "#d29922", "width": "55px", "fullLabel": "Ch043 边缘行者之夏"}}, {"data": {"id": "E44", "label": "Ch044 压制者部署", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch044 压制者部署"}}, {"data": {"id": "E45", "label": "Ch045 对抗", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch045 对抗"}}, {"data": {"id": "E46", "label": "Ch046 赫曼恶化", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch046 赫曼恶化"}}, {"data": {"id": "E47", "label": "Ch047 观测记录", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch047 观测记录"}}, {"data": {"id": "E48", "label": "Ch048 南砂变局", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch048 南砂变局"}}, {"data": {"id": "E49", "label": "Ch049 王秋考核", "group": "弧段五 终局", "color": "#f85149", "width": "75px", "fullLabel": "Ch049 王秋考核"}}, {"data": {"id": "E50", "label": "Ch050 奥贝维勒", "group": "弧段五 终局", "color": "#f85149", "width": "75px", "fullLabel": "Ch050 奥贝维勒"}}, {"data": {"id": "E51", "label": "Ch051 边缘之间", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch051 边缘之间"}}, {"data": {"id": "E52", "label": "Ch052 第一卷终", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch052 第一卷终"}}, {"data": {"id": "Ch01", "label": "Ch01", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch01"}}, {"data": {"id": "Ch02", "label": "Ch02", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch02"}}, {"data": {"id": "Ch03", "label": "Ch03", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch03"}}, {"data": {"id": "Ch04", "label": "Ch04", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch04"}}, {"data": {"id": "Ch05", "label": "Ch05", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch05"}}, {"data": {"id": "Ch06", "label": "Ch06", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch06"}}, {"data": {"id": "Ch07", "label": "Ch07", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch07"}}, {"data": {"id": "Ch08", "label": "Ch08", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch08"}}, {"data": {"id": "Ch09", "label": "Ch09", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch09"}}, {"data": {"id": "Ch10", "label": "Ch10", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch10"}}, {"data": {"id": "Ch11", "label": "Ch11", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch11"}}, {"data": {"id": "Ch12", "label": "Ch12", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch12"}}, {"data": {"id": "Ch13", "label": "Ch13", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch13"}}, {"data": {"id": "Ch14", "label": "Ch14", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch14"}}, {"data": {"id": "Ch15", "label": "Ch15", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch15"}}, {"data": {"id": "Ch16", "label": "Ch16", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch16"}}, {"data": {"id": "Ch17", "label": "Ch17", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch17"}}, {"data": {"id": "Ch18", "label": "Ch18", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch18"}}, {"data": {"id": "Ch19", "label": "Ch19", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch19"}}, {"data": {"id": "Ch20", "label": "Ch20", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch20"}}, {"data": {"id": "Ch21", "label": "Ch21", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch21"}}, {"data": {"id": "Ch22", "label": "Ch22", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch22"}}, {"data": {"id": "Ch23", "label": "Ch23", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch23"}}, {"data": {"id": "Ch24", "label": "Ch24", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch24"}}, {"data": {"id": "Ch25", "label": "Ch25", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch25"}}, {"data": {"id": "Ch26", "label": "Ch26", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch26"}}, {"data": {"id": "Ch27", "label": "Ch27", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch27"}}, {"data": {"id": "Ch28", "label": "Ch28", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch28"}}, {"data": {"id": "Ch29", "label": "Ch29", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch29"}}, {"data": {"id": "Ch30", "label": "Ch30", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch30"}}, {"data": {"id": "Ch31", "label": "Ch31", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch31"}}, {"data": {"id": "Ch32", "label": "Ch32", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch32"}}, {"data": {"id": "Ch33", "label": "Ch33", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch33"}}, {"data": {"id": "Ch34", "label": "Ch34", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch34"}}, {"data": {"id": "Ch35", "label": "Ch35", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch35"}}, {"data": {"id": "Ch36", "label": "Ch36", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch36"}}, {"data": {"id": "Ch37", "label": "Ch37", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch37"}}, {"data": {"id": "Ch38", "label": "Ch38", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch38"}}, {"data": {"id": "Ch39", "label": "Ch39", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch39"}}, {"data": {"id": "Ch40", "label": "Ch40", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch40"}}, {"data": {"id": "Ch41", "label": "Ch41", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch41"}}, {"data": {"id": "Ch42", "label": "Ch42", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch42"}}, {"data": {"id": "Ch43", "label": "Ch43", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch43"}}, {"data": {"id": "Ch44", "label": "Ch44", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch44"}}, {"data": {"id": "Ch45", "label": "Ch45", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch45"}}, {"data": {"id": "Ch46", "label": "Ch46", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch46"}}, {"data": {"id": "Ch47", "label": "Ch47", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch47"}}, {"data": {"id": "Ch48", "label": "Ch48", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch48"}}, {"data": {"id": "Ch49", "label": "Ch49", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch49"}}, {"data": {"id": "Ch50", "label": "Ch50", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch50"}}, {"data": {"id": "Ch51", "label": "Ch51", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch51"}}, {"data": {"id": "Ch52", "label": "Ch52", "group": "弧段五 终局", "color": "#f85149", "width": "55px", "fullLabel": "Ch52"}}], "edges": [{"data": {"id": "A1_A2", "source": "A1", "target": "A2", "label": "基石发现→猎杀", "type": "solid"}}, {"data": {"id": "A1_A3", "source": "A1", "target": "A3", "label": "双频发现", "type": "solid"}}, {"data": {"id": "A2_A4", "source": "A2", "target": "A4", "label": "档案袋→红土坪", "type": "solid"}}, {"data": {"id": "A3_A8", "source": "A3", "target": "A8", "label": "双频→认知裂缝", "type": "solid"}}, {"data": {"id": "A4_A6", "source": "A4", "target": "A6", "label": "红土坪→赵永祥转移", "type": "solid"}}, {"data": {"id": "A5_A6", "source": "A5", "target": "A6", "label": "截胡→潜行确认", "type": "solid"}}, {"data": {"id": "A6_A9", "source": "A6", "target": "A9", "label": "最后信号→隐瞒", "type": "solid"}}, {"data": {"id": "A7_A9", "source": "A7", "target": "A9", "label": "报告省略→认知裂缝", "type": "solid"}}, {"data": {"id": "A7_B12", "source": "A7", "target": "B12", "label": "瞒报基石→信号对抗", "type": "solid"}}, {"data": {"id": "A9_B14", "source": "A9", "target": "B14", "label": "隐瞒→演讲", "type": "solid"}}, {"data": {"id": "B10_B12", "source": "B10", "target": "B12", "label": "留字→出境", "type": "solid"}}, {"data": {"id": "B12_B14", "source": "B12", "target": "B14", "label": "信号对抗→演讲影响", "type": "solid"}}, {"data": {"id": "B14_B16", "source": "B14", "target": "B16", "label": "演讲→基石全解密", "type": "solid"}}, {"data": {"id": "B16_B20", "source": "B16", "target": "B20", "label": "基石→峰会", "type": "solid"}}, {"data": {"id": "B18_B20", "source": "B18", "target": "B20", "label": "决策→训练", "type": "solid"}}, {"data": {"id": "B20_C22", "source": "B20", "target": "C22", "label": "峰会→白崖沟", "type": "solid"}}, {"data": {"id": "C22_C28", "source": "C22", "target": "C28", "label": "越境→湮灭", "type": "solid"}}, {"data": {"id": "C28_C33", "source": "C28", "target": "C33", "label": "湮灭→建国", "type": "solid"}}, {"data": {"id": "C33_E44", "source": "C33", "target": "E44", "label": "压制器→决战", "type": "solid"}}, {"data": {"id": "D37_D39", "source": "D37", "target": "D39", "label": "训练→突破", "type": "solid"}}, {"data": {"id": "D39_D43", "source": "D39", "target": "D43", "label": "突破→对接", "type": "solid"}}, {"data": {"id": "D43_E49", "source": "D43", "target": "E49", "label": "对接→考核", "type": "solid"}}, {"data": {"id": "E44_E45", "source": "E44", "target": "E45", "label": "决战→代打", "type": "solid"}}, {"data": {"id": "E44_E52", "source": "E44", "target": "E52", "label": "决战→终局", "type": "solid"}}, {"data": {"id": "E48_E52", "source": "E48", "target": "E52", "label": "汇总→终局", "type": "solid"}}, {"data": {"id": "E49_E52", "source": "E49", "target": "E52", "label": "考核→终局", "type": "solid"}}, {"data": {"id": "Ch01_Ch02", "source": "Ch01", "target": "Ch02", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch02_Ch03", "source": "Ch02", "target": "Ch03", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch03_Ch04", "source": "Ch03", "target": "Ch04", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch04_Ch05", "source": "Ch04", "target": "Ch05", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch05_Ch06", "source": "Ch05", "target": "Ch06", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch06_Ch07", "source": "Ch06", "target": "Ch07", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch07_Ch08", "source": "Ch07", "target": "Ch08", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch08_Ch09", "source": "Ch08", "target": "Ch09", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch09_Ch10", "source": "Ch09", "target": "Ch10", "label": "弧段转换", "type": "dashed"}}, {"data": {"id": "Ch10_Ch11", "source": "Ch10", "target": "Ch11", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch11_Ch12", "source": "Ch11", "target": "Ch12", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch12_Ch13", "source": "Ch12", "target": "Ch13", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch13_Ch14", "source": "Ch13", "target": "Ch14", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch14_Ch15", "source": "Ch14", "target": "Ch15", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch15_Ch16", "source": "Ch15", "target": "Ch16", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch16_Ch17", "source": "Ch16", "target": "Ch17", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch17_Ch18", "source": "Ch17", "target": "Ch18", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch18_Ch19", "source": "Ch18", "target": "Ch19", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch19_Ch20", "source": "Ch19", "target": "Ch20", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch20_Ch21", "source": "Ch20", "target": "Ch21", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch21_Ch22", "source": "Ch21", "target": "Ch22", "label": "弧段转换", "type": "dashed"}}, {"data": {"id": "Ch22_Ch23", "source": "Ch22", "target": "Ch23", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch23_Ch24", "source": "Ch23", "target": "Ch24", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch24_Ch25", "source": "Ch24", "target": "Ch25", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch25_Ch26", "source": "Ch25", "target": "Ch26", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch26_Ch27", "source": "Ch26", "target": "Ch27", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch27_Ch28", "source": "Ch27", "target": "Ch28", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch28_Ch29", "source": "Ch28", "target": "Ch29", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch29_Ch30", "source": "Ch29", "target": "Ch30", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch30_Ch31", "source": "Ch30", "target": "Ch31", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch31_Ch32", "source": "Ch31", "target": "Ch32", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch32_Ch33", "source": "Ch32", "target": "Ch33", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch33_Ch34", "source": "Ch33", "target": "Ch34", "label": "弧段转换", "type": "dashed"}}, {"data": {"id": "Ch34_Ch35", "source": "Ch34", "target": "Ch35", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch35_Ch36", "source": "Ch35", "target": "Ch36", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch36_Ch37", "source": "Ch36", "target": "Ch37", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch37_Ch38", "source": "Ch37", "target": "Ch38", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch38_Ch39", "source": "Ch38", "target": "Ch39", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch39_Ch40", "source": "Ch39", "target": "Ch40", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch40_Ch41", "source": "Ch40", "target": "Ch41", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch41_Ch42", "source": "Ch41", "target": "Ch42", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch42_Ch43", "source": "Ch42", "target": "Ch43", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch43_Ch44", "source": "Ch43", "target": "Ch44", "label": "弧段转换", "type": "dashed"}}, {"data": {"id": "Ch44_Ch45", "source": "Ch44", "target": "Ch45", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch45_Ch46", "source": "Ch45", "target": "Ch46", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch46_Ch47", "source": "Ch46", "target": "Ch47", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch47_Ch48", "source": "Ch47", "target": "Ch48", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch48_Ch49", "source": "Ch48", "target": "Ch49", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch49_Ch50", "source": "Ch49", "target": "Ch50", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch50_Ch51", "source": "Ch50", "target": "Ch51", "label": "推进", "type": "solid"}}, {"data": {"id": "Ch51_Ch52", "source": "Ch51", "target": "Ch52", "label": "推进", "type": "solid"}}]},
+        style: [
+            { selector: "node", style: { 
+                "background-color": "data(color)",
+                "label": "data(label)",
+                "color": "#e6edf3",
+                "font-size": "11px",
+                "font-family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+                "text-valign": "center",
+                "text-halign": "center",
+                "width": "data(width)",
+                "height": "data(width)",
+                "border-width": "2px",
+                "border-color": "#30363d",
+                "border-opacity": 0.5
+            }},
+            { selector: "node:selected", style: { "border-color": "#58a6ff", "border-width": "3px" } },
+            { selector: "node.highlighted", style: { "border-color": "#f0e68c", "border-width": "3px" } },
+            { selector: "edge", style: {
+                "line-color": "#8b949e",
+                "target-arrow-color": "#8b949e",
+                "target-arrow-shape": "triangle",
+                "curve-style": "bezier",
+                "width": "1.5px",
+                "arrow-scale": 0.8
+            }},
+            { selector: "edge[type = 'dashed']", style: { "line-style": "dashed", "width": "1px" } },
+            { selector: "edge[label]", style: { "label": "data(label)", "font-size": "9px", "color": "#8b949e", "text-background-color": "#161b22", "text-background-opacity": 0.8, "text-background-padding": "2px" } }
+        ],
+        layout: { name: "cose", idealEdgeLength: 120, nodeRepulsion: 8000, gravity: 0.25, numIter: 1000, animate: false },
+        userZoomingEnabled: true,
+        userPanningEnabled: true,
+        boxSelectionEnabled: false
+    });
+    
+    window.cy = cy;
+    // Auto-fit after layout
+    setTimeout(function() { cy.fit(undefined, 50); }, 100);
+    
+    // Click highlight with neighborhood + info
+    cy.on("tap", "node", function(evt) {
+        var node = evt.target;
+        cy.nodes().removeClass("highlighted");
+        cy.edges().removeClass("highlighted");
+        node.addClass("highlighted");
+        node.neighborhood().nodes().addClass("highlighted");
+        node.neighborhood().edges().addClass("highlighted");
+        var lbl = node.data("label") || node.id();
+        var grp = node.data("group") || "-";
+        var nbr = node.neighborhood().nodes().length;
+        document.getElementById("nodeInfo").innerHTML =
+            "<b>" + lbl + "</b> <span style='color:var(--tx2)'>| " + grp + " | 邻接 " + nbr + " 节点</span>";
+    });
+
+    // Hover edge emphasis
+    cy.on("mouseover", "edge", function(evt) {
+        this.style({ "width": 3, "line-color": "#f0e68c", "target-arrow-color": "#f0e68c" });
+    });
+    cy.on("mouseout", "edge", function(evt) {
+        this.style({ "width": 1.5, "line-color": "#8b949e", "target-arrow-color": "#8b949e" });
+    });
+
+    // Click background to reset
+    cy.on("tap", function(evt) {
+        if (evt.target === cy) {
+            cy.nodes().removeClass("highlighted");
+            cy.edges().removeClass("highlighted");
+            document.getElementById("nodeInfo").innerHTML = "<span style='color:var(--tx2)'>点击节点查看详情</span>";
+        }
+    });
+})();
+
+function zoomIn() { if(!cy)return; cy.zoom(cy.zoom() * 1.3); cy.center(); }
+function zoomOut() { if(!cy)return; cy.zoom(cy.zoom() * 0.7); cy.center(); }
+
+function filterNodes(query) {
+    if (!cy) return;
+    query = query.trim().toLowerCase();
+    cy.nodes().forEach(function(n) {
+        var lbl = (n.data("label") || "").toLowerCase();
+        var id = (n.id() || "").toLowerCase();
+        var match = !query || lbl.indexOf(query) >= 0 || id.indexOf(query) >= 0;
+        n.style("opacity", match ? 1 : 0.06);
+        n.connectedEdges().style("opacity", match ? 1 : 0.03);
+        n.style("border-color", match ? n.data("color") : (n.style("border-color") === "#f0e68c" ? "#f0e68c" : "#30363d"));
+    });
+}
+
+function focusNode(query) {
+    if (!cy || !query) return;
+    query = query.trim().toLowerCase();
+    var best = null, bestScore = 0;
+    cy.nodes().forEach(function(n) {
+        var lbl = (n.data("label") || "").toLowerCase();
+        var id = (n.id() || "").toLowerCase();
+        var score = 0;
+        if (lbl === query || id === query) score = 3;
+        else if (lbl.indexOf(query) >= 0 || id.indexOf(query) >= 0) score = 1;
+        if (score > bestScore) { bestScore = score; best = n; }
+    });
+    if (best) {
+        filterNodes(query);
+        cy.nodes().removeClass("highlighted");
+        cy.edges().removeClass("highlighted");
+        best.addClass("highlighted");
+        best.neighborhood().nodes().addClass("highlighted");
+        best.neighborhood().edges().addClass("highlighted");
+        cy.animate({ fit: { eles: best.neighborhood().add(best), padding: 80 }, duration: 300 });
+        var lbl = best.data("label") || best.id();
+        var grp = best.data("group") || "-";
+        var nbr = best.neighborhood().nodes().length;
+        document.getElementById("nodeInfo").innerHTML =
+            "<b>" + lbl + "</b> <span style='color:var(--tx2)'>| " + grp + " | 邻接 " + nbr + " 节点</span>";
+    }
+}
+
+function clearFilter() {
+    var inp = document.getElementById("searchInput");
+    if (inp) { inp.value = ""; }
+    filterNodes("");
+}
+
+var _egoActive = false;
+function toggleEgo() {
+    if (!cy) return;
+    _egoActive = !_egoActive;
+    var btn = document.getElementById("egoBtn");
+    if (btn) btn.classList.toggle("active", _egoActive);
+    if (!_egoActive) {
+        cy.nodes().style("display", "element");
+        cy.edges().style("display", "element");
+        cy.fit(undefined, 50);
+        return;
+    }
+    var sel = cy.nodes(":selected");
+    if (sel.length === 0) {
+        var info = document.getElementById("nodeInfo");
+        if (info) info.innerHTML = "<span style='color:var(--tx2)">请先点击一个节点，再启用邻域模式</span>";
+        _egoActive = false;
+        if (btn) btn.classList.remove("active");
+        return;
+    }
+    var ego = sel[0];
+    var hood = ego.neighborhood().add(ego);
+    cy.nodes().not(hood).style("display", "none");
+    cy.edges().not(hood.edges()).style("display", "none");
+    cy.fit(hood, 80);
+    var lbl = ego.data("label") || ego.id();
+    document.getElementById("nodeInfo").innerHTML =
+        "<b>" + lbl + "</b> <span style='color:var(--tx2)'>| 邻域模式</span>";
+}
+
+function exportSVG() {
+    if (!cy) return;
+    try {
+        var svgContent = cy.svg({ full: true, scale: 2 });
+        var blob = new Blob([svgContent], { type: "image/svg+xml;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "graph.svg";
+        a.click();
+        URL.revokeObjectURL(url);
+    } catch(e) {
+        alert("导出需要 cytoscape-svg 扩展，请检查网络连接");
+    }
+}
+
+</script>
+</body></html>

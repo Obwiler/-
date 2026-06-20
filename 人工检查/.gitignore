@@ -1,0 +1,12 @@
+﻿# 奥贝维勒 人工检查 - gitignore
+# 忽略废弃的测试文件和日志
+
+_archive/
+日志/*
+!日志/.gitkeep
+
+# 编辑器/系统
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

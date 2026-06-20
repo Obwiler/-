@@ -1,0 +1,137 @@
+[
+  {
+    "id": "li_jingyi",
+    "name": "李景宜",
+    "layer": "核心层",
+    "faction": "主战派",
+    "pos": "主角，全球远古基因激活度峰值",
+    "conflict": "被夺舍的恐惧。异己记忆流侵蚀身份认同",
+    "power": "全球峰值"
+  },
+  {
+    "id": "shen_du",
+    "name": "沈渡",
+    "layer": "核心层",
+    "faction": "主战派",
+    "pos": "右派阵营中最接近真相层的科学家",
+    "conflict": "认知闭环建造者与第一道裂痕的目击者",
+    "power": "科研"
+  },
+  {
+    "id": "lu_jinglan",
+    "name": "陆静澜",
+    "layer": "核心层",
+    "faction": "执政层",
+    "pos": "边缘行者族群最高执政官",
+    "conflict": "慢性死亡vs立即死亡的结构性困境",
+    "power": "行政领袖"
+  },
+  {
+    "id": "gu_mingyuan",
+    "name": "顾铭远",
+    "layer": "核心层",
+    "faction": "良知派",
+    "pos": "人类左派的学术揭露者",
+    "conflict": "善意暴力的限制",
+    "power": "学者"
+  },
+  {
+    "id": "zhang_jianguo",
+    "name": "张建国",
+    "layer": "核心层",
+    "faction": "激进派",
+    "pos": "边缘行者激进派领袖",
+    "conflict": "极端环境逼迫极端方案",
+    "power": "高战力"
+  },
+  {
+    "id": "wang_zhiqiang",
+    "name": "王志强",
+    "layer": "核心层",
+    "faction": "主和派",
+    "pos": "处置组指挥官",
+    "conflict": "从不注明数据来源的评估框架",
+    "power": "人类顶尖"
+  },
+  {
+    "id": "oberweiler",
+    "name": "奥贝维勒",
+    "layer": "核心层",
+    "faction": "中立",
+    "pos": "上古中枢，毁灭了自己所在的物种",
+    "conflict": "反对改造程序又不得不使用的中枢悖论",
+    "power": "远古物种"
+  },
+  {
+    "id": "zheng_jianguo",
+    "name": "郑建国",
+    "layer": "功能层",
+    "faction": "主战派",
+    "pos": "主战派指挥官",
+    "conflict": "归零行动和压制器方案推动者",
+    "power": "指挥型"
+  },
+  {
+    "id": "zhou_weian",
+    "name": "周维安",
+    "layer": "功能层",
+    "faction": "边缘行者",
+    "pos": "信息交易者",
+    "conflict": "没有固定立场，信息就是货币",
+    "power": "情报"
+  },
+  {
+    "id": "andrei",
+    "name": "安德烈",
+    "layer": "功能层",
+    "faction": "边缘行者",
+    "pos": "情报网络地面联络人",
+    "conflict": "知道最多真相却没有权力决策",
+    "power": "情报"
+  },
+  {
+    "id": "cannote",
+    "name": "坎诺特",
+    "layer": "功能层",
+    "faction": "中立",
+    "pos": "灰桥情报商人",
+    "conflict": "只接受条款清晰的交易",
+    "power": "情报"
+  },
+  {
+    "id": "zhao_yongxiang",
+    "name": "赵永祥",
+    "layer": "功能层",
+    "faction": "主和派",
+    "pos": "主和派行动者",
+    "conflict": "算法被用于扩大压制的心理转折",
+    "power": "技术"
+  },
+  {
+    "id": "wang_qiu",
+    "name": "王秋",
+    "layer": "功能层",
+    "faction": "边缘行者",
+    "pos": "十四岁边缘行者少年",
+    "conflict": "隐蔽天赋突破者",
+    "power": "成长中"
+  },
+  {
+    "id": "ma_lei",
+    "name": "马磊",
+    "layer": "功能层",
+    "faction": "主战派",
+    "pos": "郑建国最信任副官",
+    "conflict": "归零行动核心执行者",
+    "power": "特种"
+  },
+  {
+    "id": "falcon",
+    "name": "法尔肯",
+    "layer": "功能层",
+    "faction": "洛锡安",
+    "pos": "洛锡安魔法综合事务部副部长",
+    "conflict": "近三十年术法评估最高分",
+    "power": "术法师"
+  }
+]

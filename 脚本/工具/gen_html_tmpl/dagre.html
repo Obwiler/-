@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>__LABEL__ - 奥贝维勒 检查</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.16.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dagre-d3@0.6.4/dist/dagre-d3.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#1c2333;--bd:#30363d;--tx:#e6edf3;--tx2:#8b949e;--ac:#58a6ff;--nw:130px;--hh:50px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx)}
+.hdr{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--bg2);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 16px;z-index:100;gap:10px}
+.hdr h1{font-size:14px;font-weight:600}
+.hdr .s{font-size:11px;color:var(--tx2)}
+.sd{position:fixed;top:var(--hh);left:0;width:var(--nw);height:calc(100vh - var(--hh));background:var(--bg2);border-right:1px solid var(--bd);padding:6px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.ni{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:5px;color:var(--tx2);text-decoration:none;font-size:12px;transition:.1s}
+.ni:hover{background:var(--bg3);color:var(--tx)}
+.ni.a{background:var(--bg3);color:var(--ac);border-left:2px solid var(--ac)}
+.nii{font-size:14px}
+.mn{margin-left:var(--nw);margin-top:var(--hh);padding:18px;max-width:1400px}
+.ph{margin-bottom:14px}
+.ph h2{font-size:18px;font-weight:600;margin-bottom:3px}
+.ph p{font-size:12px;color:var(--tx2);margin-bottom:6px}
+.ctrl{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ctrl button{background:var(--bg3);border:1px solid var(--bd);color:var(--tx2);padding:4px 12px;border-radius:4px;cursor:pointer;font-size:12px;transition:.1s}
+.ctrl button:hover{background:var(--bd);color:var(--tx)}
+#svgContainer{width:100%;height:calc(100vh - 160px);min-height:500px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;overflow:auto}
+#svgContainer svg{display:block;margin:0}
+.legend{display:flex;gap:10px;margin:8px 0;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx2)}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ex table{width:100%;border-collapse:collapse;font-size:12px;background:var(--bg2);border:1px solid var(--bd);border-radius:6px;overflow:hidden;margin-top:10px}
+.ex th{background:var(--bg3);color:var(--tx);padding:8px 10px;text-align:left;font-weight:600;border-bottom:2px solid var(--bd)}
+.ex td{padding:6px 10px;border-bottom:1px solid var(--bd);color:var(--tx2)}
+.ex tr:last-child td{border-bottom:none}
+.cluster{fill:var(--bg3)!important;stroke:var(--bd)!important;stroke-width:1.5}
+.cluster-label{fill:var(--tx)!important;font-weight:600}
+.node rect{stroke:var(--bd);stroke-width:1.5;rx:4;ry:4}
+.node .label{font-size:12px;fill:var(--tx)}
+.edgePath .path{fill:none;stroke-width:1.5}
+.edgeLabel{font-size:10px;fill:var(--tx2);background:var(--bg2)}
+</style></head>
+<body>
+<div class="hdr"><h1>检查视图</h1><span class="s">第一卷 边缘之间</span></div>
+<div class="sd">__NAV__</div>
+<div class="mn">
+<div class="ph"><h2>__ICON__ __LABEL__</h2><p>__DESC__</p></div>
+<div class="ctrl">
+<button onclick="fitGraph()">重置视图</button>
+<button onclick="zoomIn()">放大</button>
+<button onclick="zoomOut()">缩小</button>
+<span style="font-size:11px;color:var(--tx2);margin-left:8px;line-height:28px">鼠标滚轮缩放 · 拖拽平移</span>
+</div>
+<div class="legend" id="legend"></div>
+<div id="svgContainer"><svg id="graphSvg" width="1200" height="800"><g></g></svg></div>
+__EXTRA__
+</div>
+<script>
+console.log("dagre-d3 init starting");
+__DATA__
+console.log("dagre-d3 init complete");
+</script>
+</body></html>

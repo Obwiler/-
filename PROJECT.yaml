@@ -37,14 +37,14 @@ quality_gates:
       script: "脚本/审核检查/_audit_not.py"
       rule: "禁止否定-纠正结构"
     - check: "角色声音检查"
-      script: "脚本/审核检查/（待创建）"
+      script: "脚本/审核检查/_audit_voice.py"
       rule: "7个核心角色对白长度/风格匹配"
     - check: "逻辑硬伤检查"
-      script: "脚本/审核检查/_audit_threads.py"
+      script: "脚本/审核检查/audit_logic_chains.py"
       rule: "因果链完整/动机链完整"
   pre_release:
     - check: "全量审计"
-      script: "脚本/审核检查/（全量脚本）"
+      script: "脚本/审核检查/_audit_full.py"
     - check: "伏笔追踪核验"
       ref: "设定/03_伏笔追踪.docx"
 
@@ -53,21 +53,44 @@ current_status:
   volume: "第一卷"
   chapters: 52
   arcs: 5
+  revisions:
+    2026-06-20:
+      - "人物档案全量完善至49名角色（覆盖21势力分类）"
+      - "人物档案按势力分类独立文件夹（设定/人物档案/）"
+      - "新建本土术法传承5角色+枢纽教会+国际联合体+补充战斗角色"
+      - "02_大纲章纲.v11最终版（五弧段五十二章）"
+      - "清除全部废弃中间产物（node_modules/测试html/临时py/冗余文件）"
   completed_gates:
-    - "不是句式清零（64处全部清除）"
-    - "角色线程植入（15角色全部激活）"
-    - "架构整改（根目录46→3文件）"
-    - "Git 初始化（98文件/6252行）"
+    - "不是句式清零（64处）"
+    - "角色线程植入（15场景层角色全部激活）"
+    - "架构整改（根目录46→8文件）"
+    - "Git 初始化（已有版本历史）"
+    - "人物档案体系（49角色/21势力/独立docx+总册）"
   pending:
-    - "角色声音自查脚本"
+    - "角色声音自查脚本（audit_voice.py待创建）"
     - "全量审计脚本整合"
     - "番茄正文写作"
 
 key_files:
   outline: "设定/02_大纲章纲.docx"
-  characters: "设定/01_人物档案.docx"
+  characters_master: "设定/00_人物档案总册.docx"
+  characters_folder: "设定/人物档案/"
   world: "设定/04_世界观与势力.docx"
   plot_tracking: "设定/03_伏笔追踪.docx"
+  timeline: "设定/第1卷_时间线.docx"
   rules: "AI注意事项及规则/"
   reports: "报告/"
   scripts: "脚本/"
+
+subprojects:
+  - name: 人工检查
+    path: 人工检查/
+    type: visualization
+    purpose: 第一卷可视化核查工具集
+    entry: 人工检查/index.html
+  - name: 人物档案
+    path: 设定/人物档案/
+    type: documentation
+    purpose: 全量角色档案按势力分类存储
+    entries: 49
+    note: "21个势力文件夹，每个角色独立docx，总册为00_人物档案总册.docx"
