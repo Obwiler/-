@@ -1,4 +1,12 @@
-# CHANGELOG
+﻿# CHANGELOG
+## v0.3.1 (2026-06-20)
+### Changed
+- SKILL.md 去耦：移除 03_项目规范整合.md 引用、knowledge_router.py 引用、硬编码 _chapter_index.yaml 路径
+- init_project.py 升级：从模板文件读取 + _HANDOFF.md/记忆锚点/索引生成
+- README.md 写入 skill 根目录（4541字节，使用说明+5命令+触发关键词+模式说明）
+- 清理 skill/scripts/__pycache__ 目录
+- 奥贝维勒 PROJECT.yaml 质量门路径更新为 skill-relative
+
 
 ## v0.3.0 (2026-06-20)
 ### Added
@@ -33,3 +41,4 @@
 - 角色档案初版（25角色）
 - 世界观与势力文档
 - 伏笔追踪系统
+
