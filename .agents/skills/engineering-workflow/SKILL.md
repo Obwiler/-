@@ -110,5 +110,5 @@ refactor: 架构调整（如：目录结构重组/脚本分类）
 - FULLSTACK_PROJECT.yaml — fullstack-workflow 适配（人工检查工具集）
 - CHANGELOG.md — 版本变更历史
 - 记忆锚点.md — 当前状态和上下文
-- 项目承接.md — 新人接入点
+- 其他/项目承接.md — 新人接入点
 - 脚本/审核检查/ — 质量门脚本目录
